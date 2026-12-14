@@ -22,3 +22,28 @@ ogni mattina e mostra la notifica. Esempio:
 ```json
 { "2026-12-15": "Facile in piano · 40′. FC sotto 165 · guarda l'orologio" }
 ```
+
+## Il promemoria del mattino
+
+GitHub Pages serve pagine statiche: non ha un server che possa mandare
+notifiche da solo. Su iPhone la via affidabile e' una **automazione** di
+Comandi, che legge `notifica.json` e mostra cosa c'e' da fare oggi.
+
+App **Comandi** → scheda **Automazione** → **＋** → **Ora del giorno**
+→ 07:30, **Giornaliera** → **Esegui immediatamente**.
+
+Poi quattro azioni, in quest'ordine:
+
+| # | Azione | Come impostarla |
+|---|---|---|
+| 1 | Ottieni contenuto di URL | `https://andrea-mariotticv.github.io/corsa/notifica.json` |
+| 2 | Formatta data | Data: *Data corrente* · Formato personalizzato: `yyyy-MM-dd` |
+| 3 | Ottieni valore dal dizionario | Chiave: *Data formattata* (passo 2) · in: *Contenuto dell'URL* (passo 1) |
+| 4 | Mostra notifica | *Valore dal dizionario* (passo 3) |
+
+Al mattino arriva una notifica tipo:
+
+> Corsa continua · 40′. FC sotto 168 · guarda l'orologio
+
+Nei giorni fuori dalle otto settimane il passo 3 non trova niente e la
+notifica resta vuota: e' il comportamento atteso.
