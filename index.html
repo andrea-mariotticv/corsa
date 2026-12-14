@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corsa</title>
+<meta name="description" content="Il piano di corsa, giorno per giorno.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="icon" href="icona-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Corsa">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f6f8; --card:#fff; --tx:#0f172a; --mu:#64748b; --li:#e3e7ec;
+  --corsa:#059669; --forza:#d97706; --riposo:#64748b; --bar:rgba(255,255,255,.88);
+  --sp: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b1120; --card:#141c2e; --tx:#e8edf5; --mu:#8a99b0; --li:#243149;
+        --corsa:#34d399; --forza:#fbbf24; --riposo:#94a3b8; --bar:rgba(11,17,32,.88)}
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--tx); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased; padding-bottom:calc(60px + var(--sp)); overscroll-behavior-y:none;
+}
+main{max-width:620px;margin:0 auto;padding:18px 16px 28px}
+.hide{display:none}
+
+/* ---------- intestazione ---------- */
+.kick{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mu)}
+h1{font-size:26px;line-height:1.2;letter-spacing:-.02em;margin:3px 0 16px;font-weight:700}
+h2{font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mu);margin:26px 0 10px}
+
+/* ---------- scheda del giorno ---------- */
+.oggi{background:var(--card);border-radius:18px;padding:20px;border-left:5px solid var(--g);
+      box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px -16px rgba(0,0,0,.3)}
+.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+       color:var(--g);background:color-mix(in srgb,var(--g) 13%,transparent);padding:5px 10px;border-radius:999px}
+.tit{font-size:23px;font-weight:700;letter-spacing:-.015em;margin:12px 0 2px;line-height:1.25}
+.dur{font-size:14px;font-weight:600;color:var(--g)}
+.badge + .det{margin-top:14px}
+.det{margin-top:12px;font-size:15.5px;color:var(--tx);opacity:.9}
+.tgt{margin-top:14px;padding-top:13px;border-top:1px solid var(--li);font-size:14px;color:var(--mu)}
+.tgt b{color:var(--tx);font-weight:600}
+
+/* ---------- nota settimana ---------- */
+.nota{background:var(--card);border-radius:14px;padding:15px 16px;font-size:14.5px;color:var(--mu);
+      border:1px solid var(--li);margin-top:14px}
+.nota b{color:var(--tx)}
+
+/* ---------- righe ---------- */
+.riga{display:flex;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--li);
+      border-radius:12px;padding:12px 14px;margin-bottom:7px;border-left:4px solid var(--g)}
+.riga.now{outline:2px solid var(--g);outline-offset:-1px}
+.gg{flex:0 0 58px;font-size:13px;font-weight:700;color:var(--mu)}
+.riga.now .gg{color:var(--g)}
+.rt{flex:1;font-size:15px;font-weight:600;line-height:1.35}
+.rt small{display:block;font-weight:400;font-size:13px;color:var(--mu);margin-top:2px}
+.rd{flex:0 0 auto;font-size:13px;font-weight:600;color:var(--mu)}
+
+/* ---------- settimane ---------- */
+details{background:var(--card);border:1px solid var(--li);border-radius:14px;margin-bottom:9px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:10px;
+        font-weight:600;font-size:15.5px}
+summary::-webkit-details-marker{display:none}
+summary .n{flex:0 0 26px;height:26px;border-radius:8px;background:var(--bg);color:var(--mu);
+           font-size:13px;font-weight:700;display:grid;place-items:center}
+summary .sub{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--mu)}
+details[open] summary{border-bottom:1px solid var(--li)}
+details .in{padding:13px 13px 6px}
+details .in .riga{background:transparent}
+
+/* ---------- regole ---------- */
+.reg{background:var(--card);border:1px solid var(--li);border-radius:14px;padding:16px;margin-bottom:9px}
+.reg .num{font-size:11px;font-weight:800;color:var(--corsa);letter-spacing:.09em}
+.reg h3{font-size:16.5px;font-weight:700;margin:5px 0 7px;line-height:1.3;letter-spacing:-.01em}
+.reg p{font-size:14.5px;color:var(--mu);line-height:1.55}
+.reg p b{color:var(--tx);font-weight:600}
+.zona{display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--card);
+      border:1px solid var(--li);border-radius:12px;margin-bottom:7px}
+.zona i{flex:0 0 4px;height:30px;border-radius:2px;background:var(--z)}
+.zona .zn{flex:1;font-size:14.5px;font-weight:600}
+.zona .zn small{display:block;font-weight:400;font-size:12.5px;color:var(--mu);margin-top:1px;line-height:1.4}
+.zona .zb{flex:0 0 auto;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* ---------- barra ---------- */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;background:var(--bar);
+    backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);
+    border-top:1px solid var(--li);padding-bottom:var(--sp)}
+nav button{flex:1;background:none;border:0;padding:9px 0 8px;color:var(--mu);font:inherit;font-size:11px;
+           font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;
+               stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-selected=true]{color:var(--corsa)}
+.vuoto{text-align:center;color:var(--mu);padding:44px 10px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+  <section id="v-oggi"></section>
+  <section id="v-piano" class="hide"></section>
+  <section id="v-regole" class="hide"></section>
+</main>
+
+<nav>
+  <button data-v="oggi" aria-selected="true">
+    <svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Oggi</button>
+  <button data-v="piano" aria-selected="false">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.6v3.8M16 2.6v3.8"/></svg>Piano</button>
+  <button data-v="regole" aria-selected="false">
+    <svg viewBox="0 0 24 24"><path d="M5 3.5h14v17l-7-3.6-7 3.6z"/><path d="M9 9h6"/></svg>Regole</button>
+</nav>
+
+<script>
+/* ============ dati: stessa struttura del piano ============ */
+const SETTIMANE = [{"n":1,"tag":"Calibrazione","min":97,"nota":"I tratti di cammino sono uno strumento, non un obbligo: con il tuo motore puoi correre di fila finché il numero resta basso. Cammina quando serve per rientrare sotto i 165, non perché lo dice la tabella.","giorni":[{"iso":"2026-11-30","giorno":"Lun","data":"30 nov","gruppo":"riposo","id":"w1r1","titolo":"Riposo","durata":"—","dettaglio":"Il giorno che ripara: dopo la collina di domenica i tessuti ricostruiscono, ed è lì che arriva il miglioramento. Se le gambe tirano, 20′ di camminata tranquilla aiutano il ricircolo.","target":"Né corsa né forza"},{"iso":"2026-12-01","giorno":"Mar","data":"1 dic","gruppo":"corsa","id":"w1s1","titolo":"Facile in piano","durata":"30′","dettaglio":"5′ cammino · 6 × (3′ corsa / 1′ cammino) · 5′ cammino","target":"FC sotto 165 · guarda l'orologio"},{"iso":"2026-12-02","giorno":"Mer","data":"2 dic","gruppo":"forza","id":"w1f1","titolo":"Forza A · catena posteriore","durata":"15′","dettaglio":"Calf raise eccentrici 3 × 12 per gamba · Affondi camminati 3 × 10 per gamba · Plank 3 × 30–45″","target":"Lento e controllato, nessun salto"},{"iso":"2026-12-03","giorno":"Gio","data":"3 dic","gruppo":"corsa","id":"w1s2","titolo":"Facile in piano","durata":"32′","dettaglio":"5′ cammino · 5 × (4′ corsa / 1′ cammino) · 5′ cammino","target":"FC sotto 165 · guarda l'orologio"},{"iso":"2026-12-04","giorno":"Ven","data":"4 dic","gruppo":"forza","id":"w1f2","titolo":"Forza B · gambe e stabilità","durata":"15′","dettaglio":"Squat a corpo libero 3 × 15 · Ponte glutei a una gamba 3 × 12 per lato · Equilibrio su una gamba 3 × 30″ per lato","target":"Lento e controllato, nessun salto"},{"iso":"2026-12-05","giorno":"Sab","data":"5 dic","gruppo":"riposo","id":"w1r2","titolo":"Riposo","durata":"—","dettaglio":"Vigilia della collina, la seduta più impegnativa della settimana. Niente forza e niente camminate lunghe: domani serve il telaio fresco.","target":"Né corsa né forza"},{"iso":"2026-12-06","giorno":"Dom","data":"6 dic","gruppo":"corsa","id":"w1s3","titolo":"Collina controllata","durata":"35′","dettaglio":"Cammina ogni salita ripida, corri i piani e le discese senza spingere","target":"FC media sotto 180, picco sotto 195"}]},{"n":2,"tag":"Primo carico","min":113,"nota":"Il limite qui non è il fiato, sono i tendini. Il fiato tornerà prima di quanto le gambe siano pronte a reggerlo: il volume sale piano anche nelle settimane in cui ti senti benissimo.","giorni":[{"iso":"2026-12-07","giorno":"Lun","data":"7 dic","gruppo":"riposo","id":"w2r1","titolo":"Riposo","durata":"—","dettaglio":"Il giorno che ripara: dopo la collina di domenica i tessuti ricostruiscono, ed è lì che arriva il miglioramento. Se le gambe tirano, 20′ di camminata tranquilla aiutano il ricircolo.","target":"Né corsa né forza"},{"iso":"2026-12-08","giorno":"Mar","data":"8 dic","gruppo":"corsa","id":"w2s1","titolo":"Facile in piano","durata":"35′","dettaglio":"5′ cammino · 5 × (5′ corsa / 1′ cammino) · 5′ cammino","target":"FC sotto 165 · guarda l'orologio"},{"iso":"2026-12-09","giorno":"Mer","data":"9 dic","gruppo":"forza","id":"w2f1","titolo":"Forza A · catena posteriore","durata":"15′","dettaglio":"Calf raise eccentrici 3 × 12 per gamba · Affondi camminati 3 × 10 per gamba · Plank 3 × 30–45″","target":"Lento e controllato, nessun salto"},{"iso":"2026-12-10","giorno":"Gio","data":"10 dic","gruppo":"corsa","id":"w2s2","titolo":"Facile in piano","durata":"38′","dettaglio":"5′ cammino · 4 × (6′ corsa / 1′ cammino) · 5′ cammino","target":"FC sotto 165 · guarda l'orologio"},{"iso":"2026-12-11","giorno":"Ven","data":"11 dic","gruppo":"forza","id":"w2f2","titolo":"Forza B · gambe e stabilità","durata":"15′","dettaglio":"Squat a corpo libero 3 × 15 · Ponte glutei a una gamba 3 × 12 per lato · Equilibrio su una gamba 3 × 30″ per lato","target":"Lento e controllato, nessun salto"},{"iso":"2026-12-12","giorno":"Sab","data":"12 dic","gruppo":"riposo","id":"w2r2","titolo":"Riposo","durata":"—","dettaglio":"Vigilia della collina, la seduta più impegnativa della settimana. Niente forza e niente camminate lunghe: domani serve il telaio fresco.","target":"Né corsa né forza"},{"iso":"2026-12-13","giorno":"Dom","data":"13 dic","gruppo":"corsa","id":"w2s3","titolo":"Collina controllata","durata":"40′","dettaglio":"Come la settimana scorsa, cinque minuti in più","target":"FC media sotto 180, picco sotto 195"}]},{"n":3,"tag":"Continuità","min":125,"nota":"Arriva la prima corsa senza pause. Se la frequenza supera 155, rallenta: meglio trotterellare che interrompere.","giorni":[{"iso":"2026-12-14","giorno":"Lun","data":"14 dic","gruppo":"riposo","id":"w3r1","titolo":"Riposo","durata":"—","dettaglio":"Il giorno che ripara: dopo la collina di domenica i tessuti ricostruiscono, ed è lì che arriva il miglioramento. Se le gambe tirano, 20′ di camminata tranquilla aiutano il ricircolo.","target":"Né corsa né forza"},{"iso":"2026-12-15","giorno":"Mar","data":"15 dic","gruppo":"corsa","id":"w3s1","titolo":"Facile in piano","durata":"40′","dettaglio":"5′ cammino · 3 × (10′ corsa / 1′ cammino) · 2′ cammino","target":"FC sotto 165 · guarda l'orologio"},{"iso":"2026-12-16","giorno":"Mer","data":"16 dic","gruppo":"forza","id":"w3f1","titolo":"Forza A · catena posteriore","durata":"15′","dettaglio":"Calf raise eccentrici 3 × 12 per gamba · Affondi camminati 3 × 10 per gamba · Plank 3 × 30–45″","target":"Lento e controllato, nessun salto"},{"iso":"2026-12-17","giorno":"Gio","data":"17 dic","gruppo":"corsa","id":"w3s2","titolo":"Corsa continua","durata":"40′","dettaglio":"5′ cammino · 30′ di corsa senza pause · 5′ cammino","target":"FC sotto 168 · guarda l'orologio"},{"iso":"2026-12-18","giorno":"Ven","data":"18 dic","gruppo":"forza","id":"w3f2","titolo":"Forza B · gambe e stabilità","durata":"15′","dettaglio":"Squat a corpo libero 3 × 15 · Ponte glutei a una gamba 3 × 12 per lato · Equilibrio su una gamba 3 × 30″ per lato","target":"Lento e controllato, nessun salto"},{"iso":"2026-12-19","giorno":"Sab","data":"19 dic","gruppo":"riposo","id":"w3r2","titolo":"Riposo","durata":"—","dettaglio":"Vigilia della collina, la seduta più impegnativa della settimana. Niente forza e niente camminate lunghe: domani serve il telaio fresco.","target":"Né corsa né forza"},{"iso":"2026-12-20","giorno":"Dom","data":"20 dic","gruppo":"corsa","id":"w3s3","titolo":"Collina controllata","durata":"45′","dettaglio":"Cammina gli strappi più ripidi, corri tutto il resto","target":"FC media sotto 178"}]},{"n":4,"tag":"Scarico e primo test","min":85,"nota":"Settimana leggera, e cade a Natale: capita a proposito. È qui che il corpo incassa il lavoro delle tre precedenti — lo scarico non è una pausa, è la parte in cui si migliora. Giovedì 24, appena finita la corsa, fermati un minuto in piedi e registra il recupero nel riquadro più sotto.","giorni":[{"iso":"2026-12-21","giorno":"Lun","data":"21 dic","gruppo":"riposo","id":"w4r1","titolo":"Riposo","durata":"—","dettaglio":"Il giorno che ripara: dopo la collina di domenica i tessuti ricostruiscono, ed è lì che arriva il miglioramento. Se le gambe tirano, 20′ di camminata tranquilla aiutano il ricircolo.","target":"Né corsa né forza"},{"iso":"2026-12-22","giorno":"Mar","data":"22 dic","gruppo":"corsa","id":"w4s1","titolo":"Facile in piano","durata":"25′","dettaglio":"Corsa continua, ritmo conversazione","target":"FC sotto 165 · guarda l'orologio"},{"iso":"2026-12-23","giorno":"Mer","data":"23 dic","gruppo":"forza","id":"w4f1","titolo":"Forza A · catena posteriore","durata":"15′","dettaglio":"Calf raise eccentrici 3 × 12 per gamba · Affondi camminati 3 × 10 per gamba · Plank 3 × 30–45″","target":"Lento e controllato, nessun salto"},{"iso":"2026-12-24","giorno":"Gio","data":"24 dic","gruppo":"corsa","id":"w4s2","titolo":"Facile + test di recupero","durata":"30′","dettaglio":"Corsa continua, poi fermo in piedi un minuto intero senza camminare","target":"Registra FC allo stop e dopo 1′"},{"iso":"2026-12-25","giorno":"Ven","data":"25 dic","gruppo":"riposo","id":"w4r2","titolo":"Riposo in più","durata":"—","dettaglio":"In settimana di scarico la seconda forza salta e diventa riposo. Serve a far decantare il carico delle tre settimane precedenti: è adesso che il corpo incassa il lavoro.","target":"Né corsa né forza"},{"iso":"2026-12-26","giorno":"Sab","data":"26 dic","gruppo":"riposo","id":"w4r3","titolo":"Riposo","durata":"—","dettaglio":"Vigilia della collina, la seduta più impegnativa della settimana. Niente forza e niente camminate lunghe: domani serve il telaio fresco.","target":"Né corsa né forza"},{"iso":"2026-12-27","giorno":"Dom","data":"27 dic","gruppo":"corsa","id":"w4s3","titolo":"Piano o collina leggera","durata":"30′","dettaglio":"Scegli tu, ma senza strappi: nessuna salita corsa","target":"FC sotto 168 · guarda l'orologio"}]},{"n":5,"tag":"Ripartenza","min":120,"nota":"Entrano gli allunghi: pochi secondi veloci che insegnano alle gambe a correre, senza quasi toccare la fatica aerobica. La settimana passa sopra Capodanno — se salta la forza di venerdì 1, spostala al sabato e non recuperarla altrove.","giorni":[{"iso":"2026-12-28","giorno":"Lun","data":"28 dic","gruppo":"riposo","id":"w5r1","titolo":"Riposo","durata":"—","dettaglio":"Il giorno che ripara: dopo la collina di domenica i tessuti ricostruiscono, ed è lì che arriva il miglioramento. Se le gambe tirano, 20′ di camminata tranquilla aiutano il ricircolo.","target":"Né corsa né forza"},{"iso":"2026-12-29","giorno":"Mar","data":"29 dic","gruppo":"corsa","id":"w5s1","titolo":"Corsa continua","durata":"40′","dettaglio":"Tutta di corsa, lenta","target":"FC sotto 165 · guarda l'orologio"},{"iso":"2026-12-30","giorno":"Mer","data":"30 dic","gruppo":"forza","id":"w5f1","titolo":"Forza A · catena posteriore","durata":"15′","dettaglio":"Calf raise eccentrici 3 × 12 per gamba · Affondi camminati 3 × 10 per gamba · Plank 3 × 30–45″","target":"Lento e controllato, nessun salto"},{"iso":"2026-12-31","giorno":"Gio","data":"31 dic","gruppo":"corsa","id":"w5s2","titolo":"Facile + 6 allunghi","durata":"35′","dettaglio":"30′ facili, poi 6 × 20″ veloci in piano con 1′30″ di cammino fra uno e l'altro","target":"Fondo sotto 165, allunghi liberi"},{"iso":"2027-01-01","giorno":"Ven","data":"1 gen","gruppo":"forza","id":"w5f2","titolo":"Forza B · gambe e stabilità","durata":"15′","dettaglio":"Squat a corpo libero 3 × 15 · Ponte glutei a una gamba 3 × 12 per lato · Equilibrio su una gamba 3 × 30″ per lato","target":"Lento e controllato, nessun salto"},{"iso":"2027-01-02","giorno":"Sab","data":"2 gen","gruppo":"riposo","id":"w5r2","titolo":"Riposo","durata":"—","dettaglio":"Vigilia della collina, la seduta più impegnativa della settimana. Niente forza e niente camminate lunghe: domani serve il telaio fresco.","target":"Né corsa né forza"},{"iso":"2027-01-03","giorno":"Dom","data":"3 gen","gruppo":"corsa","id":"w5s3","titolo":"Collina","durata":"45′","dettaglio":"Da adesso corri le salite brevi e moderate, cammina solo le più ripide","target":"FC media sotto 180"}]},{"n":6,"tag":"Volume","min":135,"nota":"La settimana più lunga finora. Se una seduta va male, accorciala invece di saltarla: la costanza conta più del singolo allenamento.","giorni":[{"iso":"2027-01-04","giorno":"Lun","data":"4 gen","gruppo":"riposo","id":"w6r1","titolo":"Riposo","durata":"—","dettaglio":"Il giorno che ripara: dopo la collina di domenica i tessuti ricostruiscono, ed è lì che arriva il miglioramento. Se le gambe tirano, 20′ di camminata tranquilla aiutano il ricircolo.","target":"Né corsa né forza"},{"iso":"2027-01-05","giorno":"Mar","data":"5 gen","gruppo":"corsa","id":"w6s1","titolo":"Corsa continua","durata":"45′","dettaglio":"Tutta di corsa, lenta","target":"FC sotto 165 · guarda l'orologio"},{"iso":"2027-01-06","giorno":"Mer","data":"6 gen","gruppo":"forza","id":"w6f1","titolo":"Forza A · catena posteriore","durata":"15′","dettaglio":"Calf raise eccentrici 3 × 12 per gamba · Affondi camminati 3 × 10 per gamba · Plank 3 × 30–45″","target":"Lento e controllato, nessun salto"},{"iso":"2027-01-07","giorno":"Gio","data":"7 gen","gruppo":"corsa","id":"w6s2","titolo":"Facile + 8 allunghi","durata":"40′","dettaglio":"32′ facili, poi 8 × 20″ veloci con 1′30″ di cammino","target":"Fondo sotto 165, allunghi liberi"},{"iso":"2027-01-08","giorno":"Ven","data":"8 gen","gruppo":"forza","id":"w6f2","titolo":"Forza B · gambe e stabilità","durata":"15′","dettaglio":"Squat a corpo libero 3 × 15 · Ponte glutei a una gamba 3 × 12 per lato · Equilibrio su una gamba 3 × 30″ per lato","target":"Lento e controllato, nessun salto"},{"iso":"2027-01-09","giorno":"Sab","data":"9 gen","gruppo":"riposo","id":"w6r2","titolo":"Riposo","durata":"—","dettaglio":"Vigilia della collina, la seduta più impegnativa della settimana. Niente forza e niente camminate lunghe: domani serve il telaio fresco.","target":"Né corsa né forza"},{"iso":"2027-01-10","giorno":"Dom","data":"10 gen","gruppo":"corsa","id":"w6s3","titolo":"Collina","durata":"50′","dettaglio":"Salite corse dove puoi, discese sempre controllate","target":"FC media sotto 180"}]},{"n":7,"tag":"Picco","min":145,"nota":"Il carico più alto delle otto settimane. Dopo questa si scarica: arrivaci stanco, non distrutto.","giorni":[{"iso":"2027-01-11","giorno":"Lun","data":"11 gen","gruppo":"riposo","id":"w7r1","titolo":"Riposo","durata":"—","dettaglio":"Il giorno che ripara: dopo la collina di domenica i tessuti ricostruiscono, ed è lì che arriva il miglioramento. Se le gambe tirano, 20′ di camminata tranquilla aiutano il ricircolo.","target":"Né corsa né forza"},{"iso":"2027-01-12","giorno":"Mar","data":"12 gen","gruppo":"corsa","id":"w7s1","titolo":"Corsa continua","durata":"50′","dettaglio":"Tutta di corsa, lenta. La tua uscita più lunga finora","target":"FC sotto 165 · guarda l'orologio"},{"iso":"2027-01-13","giorno":"Mer","data":"13 gen","gruppo":"forza","id":"w7f1","titolo":"Forza A · catena posteriore","durata":"15′","dettaglio":"Calf raise eccentrici 3 × 12 per gamba · Affondi camminati 3 × 10 per gamba · Plank 3 × 30–45″","target":"Lento e controllato, nessun salto"},{"iso":"2027-01-14","giorno":"Gio","data":"14 gen","gruppo":"corsa","id":"w7s2","titolo":"Facile + 8 allunghi","durata":"40′","dettaglio":"32′ facili, poi 8 × 20″ veloci con 1′30″ di cammino","target":"Fondo sotto 165, allunghi liberi"},{"iso":"2027-01-15","giorno":"Ven","data":"15 gen","gruppo":"forza","id":"w7f2","titolo":"Forza B · gambe e stabilità","durata":"15′","dettaglio":"Squat a corpo libero 3 × 15 · Ponte glutei a una gamba 3 × 12 per lato · Equilibrio su una gamba 3 × 30″ per lato","target":"Lento e controllato, nessun salto"},{"iso":"2027-01-16","giorno":"Sab","data":"16 gen","gruppo":"riposo","id":"w7r2","titolo":"Riposo","durata":"—","dettaglio":"Vigilia della collina, la seduta più impegnativa della settimana. Niente forza e niente camminate lunghe: domani serve il telaio fresco.","target":"Né corsa né forza"},{"iso":"2027-01-17","giorno":"Dom","data":"17 gen","gruppo":"corsa","id":"w7s3","titolo":"Collina con 4 salite","durata":"55′","dettaglio":"4 salite corse a ritmo controllato, recupero camminando in discesa","target":"Salite in Z4, picco sotto 195"}]},{"n":8,"tag":"Scarico e verifica","min":100,"nota":"Si chiude con la prova del nove: lo stesso tipo di corsa della settimana 1, in piano, per vedere quanti battiti sono spariti.","giorni":[{"iso":"2027-01-18","giorno":"Lun","data":"18 gen","gruppo":"riposo","id":"w8r1","titolo":"Riposo","durata":"—","dettaglio":"Il giorno che ripara: dopo la collina di domenica i tessuti ricostruiscono, ed è lì che arriva il miglioramento. Se le gambe tirano, 20′ di camminata tranquilla aiutano il ricircolo.","target":"Né corsa né forza"},{"iso":"2027-01-19","giorno":"Mar","data":"19 gen","gruppo":"corsa","id":"w8s1","titolo":"Facile in piano","durata":"30′","dettaglio":"Corsa continua, molto rilassata","target":"FC sotto 165 · guarda l'orologio"},{"iso":"2027-01-20","giorno":"Mer","data":"20 gen","gruppo":"forza","id":"w8f1","titolo":"Forza A · catena posteriore","durata":"15′","dettaglio":"Calf raise eccentrici 3 × 12 per gamba · Affondi camminati 3 × 10 per gamba · Plank 3 × 30–45″","target":"Lento e controllato, nessun salto"},{"iso":"2027-01-21","giorno":"Gio","data":"21 gen","gruppo":"corsa","id":"w8s2","titolo":"Test: 5 km in piano","durata":"≈35′","dettaglio":"Percorso piatto, ritmo facile costante. Poi fermo un minuto per il recupero","target":"Registra passo, FC media e recupero"},{"iso":"2027-01-22","giorno":"Ven","data":"22 gen","gruppo":"riposo","id":"w8r2","titolo":"Riposo in più","durata":"—","dettaglio":"In settimana di scarico la seconda forza salta e diventa riposo. Serve a far decantare il carico delle tre settimane precedenti: è adesso che il corpo incassa il lavoro.","target":"Né corsa né forza"},{"iso":"2027-01-23","giorno":"Sab","data":"23 gen","gruppo":"riposo","id":"w8r3","titolo":"Riposo","durata":"—","dettaglio":"Vigilia della collina, la seduta più impegnativa della settimana. Niente forza e niente camminate lunghe: domani serve il telaio fresco.","target":"Né corsa né forza"},{"iso":"2027-01-24","giorno":"Dom","data":"24 gen","gruppo":"corsa","id":"w8s3","titolo":"Facile o collina leggera","durata":"35′","dettaglio":"Come ti senti, senza spingere","target":"FC sotto 168 · guarda l'orologio"}]}];
+const REGOLE    = [{"t":"L'orologio comanda, non il naso.","d":"Avevo scritto il contrario, e i tuoi dati mi hanno smentito: l'11 dicembre hai corso col naso per due chilometri a <b>180 di media</b>, stando bene. Sette anni di pallanuoto ti hanno allenato a respirare poco e a tollerare l'anidride carbonica, quindi il tuo naso regge anche in soglia: come freno non funziona. Resta valido in un senso solo — se devi aprire la bocca sei <i>sicuramente</i> oltre. Ma il contrario non vale. Sulle uscite facili guarda il numero."},{"t":"Il controllo vero è la deriva, a fine corsa.","d":"Apri il grafico della frequenza: in un fondo davvero aerobico la linea sale nei primi minuti e poi si appiattisce. Se continua a salire mentre il passo resta uguale, eri sopra il tuo stato stazionario — l'11 dicembre sei passato da 188 a 198 in nove minuti senza accelerare. <b>Vale però solo in piano e a passo costante</b>: su un percorso con saliscendi la frequenza sale per il terreno, e il test non dice niente. Dove vale, è il segnale che né le gambe né il naso ti danno."},{"t":"Mai due giorni di corsa di fila.","d":"Nel tuo caso vale doppio: sette anni in acqua hanno costruito un motore grosso senza mai caricare ossa e tendini di impatto. Il giorno di riposo serve al telaio, che è molto più indietro del motore."},{"t":"In discesa, passi corti e cadenza alta.","d":"Atterra sotto il bacino invece di frenare con la gamba tesa davanti. È dove ci si fa male, non in salita."},{"t":"Fermati un minuto a fine corsa.","d":"In piedi o seduto, senza camminare. Così la misura del recupero è confrontabile da una volta all'altra."},{"t":"Un dolore localizzato che non passa scaldandosi chiude la seduta.","d":"Ginocchio, tibia, tendine d'Achille. La fatica muscolare diffusa è un'altra cosa e va bene."}];
+const ZONE      = [{"z":"Z1 · Recupero","bpm":"&lt; 150","ruolo":"Cammino veloce, defaticamento. Quasi mai in corsa."},{"z":"Z2 · Fondo facile","bpm":"150–165","ruolo":"La base aerobica vera. Due uscite su tre vivono qui. Il tetto di 165 non l'ho scelto io: cade dove finisce la tua Z2."},{"z":"Z3 · Medio","bpm":"166–180","ruolo":"La parte bassa resta fondo utile. Sopra 180 inizia il lavoro vero: l'11 dicembre ci hai passato il 69% della corsa."},{"z":"Z4 · Soglia","bpm":"181–194","ruolo":"Qui la bocca si apre e il respiro detta il passo. Solo sulle salite, mai per tutta l'uscita."},{"z":"Z5 · Massimale","bpm":"195–209","ruolo":"Pochi secondi alla volta. I 209 del 14 ottobre stanno qui dentro."}];
+const COL = {corsa:"var(--corsa)", forza:"var(--forza)", riposo:"var(--riposo)"};
+const ETICHETTA = {corsa:"Corsa", forza:"Forza", riposo:"Riposo"};
+const ZCOL = ["#94a3b8","#059669","#eab308","#f97316","#ef4444"];
+
+const TUTTI = SETTIMANE.flatMap(s => s.giorni.map(g => ({...g, sett:s.n, tag:s.tag, nota:s.nota})));
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const OGGI = iso(new Date());
+const esc = t => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const lungo = s => new Date(s+"T12:00:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});
+
+/* ============ oggi ============ */
+function vistaOggi(){
+  const g = TUTTI.find(d => d.iso === OGGI);
+  if(!g){
+    const f = TUTTI[0].iso, u = TUTTI.at(-1).iso;
+    const fuori = OGGI < f
+      ? "Il piano comincia "+lungo(f)+"."
+      : "Le otto settimane si sono chiuse "+lungo(u)+".";
+    return '<p class="kick">Oggi</p><h1>'+lungo(OGGI)+'</h1><div class="vuoto">'+fuori+
+           '<br>Apri <b>Piano</b> per vedere tutte le settimane.</div>';
+  }
+  const sett = SETTIMANE.find(s => s.n === g.sett);
+  const righe = sett.giorni.map(d => riga(d, d.iso === OGGI)).join("");
+  return '<p class="kick">Settimana '+g.sett+' di 8 · '+esc(g.tag)+'</p>'
+       + '<h1>'+lungo(OGGI)+'</h1>'
+       + scheda(g)
+       + '<div class="nota">'+esc(g.nota)+'</div>'
+       + '<h2>La settimana</h2>' + righe;
+}
+function scheda(g){
+  return '<div class="oggi" style="--g:'+COL[g.gruppo]+'">'
+       + '<span class="badge">'+ETICHETTA[g.gruppo]+'</span>'
+       + (g.titolo.toLowerCase() === ETICHETTA[g.gruppo].toLowerCase()
+            ? '' : '<p class="tit">'+esc(g.titolo)+'</p>')
+       + (g.durata && g.durata !== "—" ? '<p class="dur">'+esc(g.durata)+'</p>' : '')
+       + '<p class="det">'+esc(g.dettaglio)+'</p>'
+       + '<p class="tgt"><b>Bersaglio</b> · '+esc(g.target)+'</p></div>';
+}
+function riga(d, now){
+  return '<div class="riga'+(now?" now":"")+'" style="--g:'+COL[d.gruppo]+'">'
+       + '<span class="gg">'+d.giorno+' '+d.data.split(" ")[0]+'</span>'
+       + '<span class="rt">'+esc(d.titolo)+'<small>'+esc(d.target)+'</small></span>'
+       + '<span class="rd">'+(d.durata === "—" ? "" : esc(d.durata))+'</span></div>';
+}
+
+/* ============ piano ============ */
+function vistaPiano(){
+  const corrente = (TUTTI.find(d => d.iso >= OGGI) || TUTTI.at(-1)).sett;
+  return '<p class="kick">Otto settimane</p><h1>Il piano</h1>'
+    + SETTIMANE.map(s => {
+      const c = s.giorni.filter(d => d.gruppo === "corsa").length;
+      return '<details'+(s.n === corrente ? " open" : "")+'>'
+        + '<summary><span class="n">'+s.n+'</span>'+esc(s.tag)
+        + '<span class="sub">'+c+' corse · '+s.min+'′</span></summary>'
+        + '<div class="in">'+s.giorni.map(d => riga(d, d.iso === OGGI)).join("")+'</div></details>';
+    }).join("");
+}
+
+/* ============ regole ============ */
+function vistaRegole(){
+  return '<p class="kick">Valgono più del piano</p><h1>Regole</h1>'
+    + REGOLE.map((r,i) => '<div class="reg"><p class="num">'+String(i+1).padStart(2,"0")
+        + '</p><h3>'+r.t+'</h3><p>'+r.d+'</p></div>').join("")
+    + '<h2>Le tue zone</h2>'
+    + ZONE.map((z,i) => '<div class="zona" style="--z:'+ZCOL[i]+'"><i></i>'
+        + '<span class="zn">'+z.z+'<small>'+z.ruolo+'</small></span>'
+        + '<span class="zb">'+z.bpm+'</span></div>').join("");
+}
+
+/* ============ navigazione ============ */
+const V = {oggi:vistaOggi, piano:vistaPiano, regole:vistaRegole};
+function mostra(nome){
+  for(const k in V){
+    const el = document.getElementById("v-"+k);
+    el.classList.toggle("hide", k !== nome);
+    if(k === nome && !el.dataset.pronto){ el.innerHTML = V[k](); el.dataset.pronto = "1"; }
+  }
+  document.querySelectorAll("nav button").forEach(b =>
+    b.setAttribute("aria-selected", String(b.dataset.v === nome)));
+  scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b =>
+  b.addEventListener("click", () => mostra(b.dataset.v)));
+mostra("oggi");
+
+if("serviceWorker" in navigator)
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
