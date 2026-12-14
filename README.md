@@ -3,8 +3,11 @@
 Il piano di corsa delle otto settimane, giorno per giorno, da consultare dal telefono.
 
 - **Oggi** — cosa fare oggi, e il resto della settimana.
-- **Piano** — tutte e otto le settimane.
 - **Regole** — le sei regole e le zone di frequenza cardiaca.
+
+Ogni allenamento si apre toccandolo: si alza una scheda con la spiegazione
+di come va fatto. Il cerchio a destra lo segna come fatto; le spunte restano
+sul telefono (`localStorage`), non vanno da nessuna parte.
 
 Pagina statica, nessuna dipendenza, nessun dato raccolto.
 Funziona offline una volta aperta la prima volta.
