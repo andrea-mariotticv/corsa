@@ -9,6 +9,12 @@ Ogni allenamento si apre toccandolo: si alza una scheda con la spiegazione
 di come va fatto. Il cerchio a destra lo segna come fatto; le spunte restano
 sul telefono (`localStorage`), non vanno da nessuna parte.
 
+Nei giorni di forza la scheda è un piano completo: riscaldamento, i tre
+esercizi con serie e ripetizioni, un disegno di come si fanno, gli errori
+da evitare e il link a un video su YouTube. Nei giorni di riposo c'è un
+video di stretching, facoltativo. I disegni sono SVG dentro la pagina, i
+video sono semplici link: nessun contenuto esterno viene caricato.
+
 Pagina statica, nessuna dipendenza, nessun dato raccolto.
 Funziona offline una volta aperta la prima volta.
 
