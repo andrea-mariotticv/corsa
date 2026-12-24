@@ -21,10 +21,16 @@
   --bg:#f5f6f8; --card:#fff; --tx:#0f172a; --mu:#64748b; --li:#e3e7ec;
   --corsa:#059669; --forza:#d97706; --riposo:#64748b; --bar:rgba(255,255,255,.9);
   --sp: env(safe-area-inset-bottom, 0px);
+  /* zone e grafici: palette verificata (daltonismo e contrasto) sul bianco */
+  --z1:#70a9e8; --z2:#099669; --z3:#e1ab23; --z4:#e15e12; --z5:#b82771;
+  --zn:#d3d9e1; --gr:#edf0f4; --ax:#c5ccd6;
+  --prog:color-mix(in srgb,var(--corsa) 30%,var(--card));
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#0b1120; --card:#141c2e; --tx:#e8edf5; --mu:#8a99b0; --li:#243149;
-        --corsa:#34d399; --forza:#fbbf24; --riposo:#94a3b8; --bar:rgba(11,17,32,.9)}
+        --corsa:#34d399; --forza:#fbbf24; --riposo:#94a3b8; --bar:rgba(11,17,32,.9);
+        --z1:#5b97d3; --z2:#139e6f; --z3:#c1960b; --z4:#c54a05; --z5:#e34992;
+        --zn:#34405a; --gr:#1e283c; --ax:#36445e}
 }
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--tx);
@@ -170,11 +176,81 @@ nav button[aria-selected=true]{color:var(--corsa)}
 .fig .ln{stroke:var(--forza);stroke-width:1.6;stroke-dasharray:2 5}
 .fig .ck,.fig .ckl{stroke:var(--mu);stroke-width:2.6}
 .fig .cap{fill:var(--mu);font-size:11.5px;font-weight:600}
+
+/* --- statistiche --- */
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.kpi div{background:var(--card);border:1px solid var(--li);border-radius:14px;padding:12px 14px 11px}
+.kpi b{display:block;font-size:25px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.kpi span{display:block;font-size:12.5px;color:var(--mu);margin-top:2px;line-height:1.3}
+.gcard{background:var(--card);border:1px solid var(--li);border-radius:16px;padding:14px 14px 12px;margin-bottom:12px}
+.gtesta{display:flex;align-items:flex-start;gap:10px}
+.gtesta h3{flex:1;font-size:16.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.gbtn{flex:0 0 auto;font-size:12.5px;font-weight:650;color:var(--mu);padding:4px 11px;
+      border:1px solid var(--li);border-radius:999px;margin-top:-1px}
+.gbtn[aria-pressed=true]{color:var(--tx);border-color:var(--mu)}
+.gsub{font-size:13px;color:var(--mu);line-height:1.45;margin-top:4px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 13px;margin-top:10px;font-size:12px;color:var(--mu)}
+.leg span{display:inline-flex;align-items:center;gap:5px}
+.leg i{width:10px;height:10px;border-radius:3px}
+.graf{position:relative;margin-top:10px}
+.graf svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y;
+          -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.graf svg:focus{outline:none}
+.graf svg:focus-visible{outline:2px solid var(--corsa);outline-offset:4px;border-radius:6px}
+.graf text{font-size:11px;font-variant-numeric:tabular-nums}
+.graf .gt{fill:var(--mu)}
+.graf .gv{fill:var(--tx);font-weight:650}
+.graf .gl{stroke:var(--gr);stroke-width:1}
+.graf .ga,.graf .gp,.graf .gdiv{stroke:var(--ax);stroke-width:1}
+.graf .gband{fill:color-mix(in srgb,var(--corsa) 7%,transparent)}
+.graf .hit{fill:transparent}
+.graf .f-co{fill:var(--corsa)} .graf .f-pr{fill:var(--prog)} .graf .f-zn{fill:var(--zn)}
+.graf .f-z1{fill:var(--z1)} .graf .f-z2{fill:var(--z2)} .graf .f-z3{fill:var(--z3)}
+.graf .f-z4{fill:var(--z4)} .graf .f-z5{fill:var(--z5)}
+.graf .ln{fill:none;stroke:var(--corsa);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.graf .pt{fill:var(--corsa);stroke:var(--card);stroke-width:2;transform-box:fill-box;transform-origin:center;transition:transform .12s}
+.graf .it.sel .pt{transform:scale(1.4)}
+.graf .croce{stroke:var(--ax);stroke-width:1}
+.graf .it{transition:opacity .12s}
+.graf .dim.attivo .it:not(.sel){opacity:.42}
+.tip{position:absolute;z-index:4;pointer-events:none;min-width:130px;
+     background:color-mix(in srgb,var(--card) 93%,var(--tx));border:1px solid var(--li);border-radius:11px;
+     padding:8px 11px 7px;box-shadow:0 10px 26px -10px rgba(0,0,0,.35);font-size:12.5px;line-height:1.35}
+.tip[hidden]{display:none}
+.tip p{display:flex;align-items:center;gap:6px;margin-top:2px;white-space:nowrap}
+.tip .tip-t{color:var(--mu);font-size:11.5px;font-weight:650;margin:0 0 4px}
+.tip i{flex:0 0 12px;height:3px;border-radius:2px}
+.tip b{font-weight:700;font-variant-numeric:tabular-nums}
+.tip span{color:var(--mu)}
+.gtw{display:none;margin-top:10px;overflow-x:auto}
+.gcard.tab .gtw{display:block}
+.gcard.tab .graf,.gcard.tab .leg{display:none}
+.gtab{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.gtab th{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);
+         text-align:right;padding:6px 5px;border-bottom:1px solid var(--li);white-space:nowrap}
+.gtab td{text-align:right;padding:6px 5px;border-bottom:1px solid var(--li);white-space:nowrap}
+.gtab th:first-child,.gtab td:first-child{text-align:left;padding-left:0}
+.gtab tr:last-child td{border-bottom:0}
+.arch{background:var(--card);border:1px solid var(--li);border-radius:16px;margin-bottom:12px}
+.arch summary{list-style:none;cursor:pointer;padding:14px;font-size:16.5px;font-weight:700;
+              display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+.arch summary::-webkit-details-marker{display:none}
+.arch summary em{font-style:normal;font-size:14px;font-weight:600;color:var(--mu)}
+.arch summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--mu);
+                     border-bottom:2px solid var(--mu);transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.arch[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.arch ol{list-style:none;padding:0 14px 4px}
+.arch li{display:grid;grid-template-columns:auto 1fr;gap:1px 12px;padding:10px 0;border-top:1px solid var(--li);font-size:14px}
+.arch li b{font-weight:650;white-space:nowrap}
+.arch li span{text-align:right;font-variant-numeric:tabular-nums}
+.arch li small{grid-column:1/-1;font-size:12.5px;color:var(--mu)}
+.gnota{font-size:12.5px;line-height:1.5;color:var(--mu);margin:4px 2px 0}
 </style>
 </head>
 <body>
 <main>
   <section id="v-oggi"></section>
+  <section id="v-stat" class="hide"></section>
   <section id="v-regole" class="hide"></section>
 </main>
 
@@ -184,6 +260,8 @@ nav button[aria-selected=true]{color:var(--corsa)}
 <nav>
   <button data-v="oggi" aria-selected="true">
     <svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Oggi</button>
+  <button data-v="stat" aria-selected="false">
+    <svg viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><path d="M7 17V11M12 17V5.5M17 17V8.5"/></svg>Statistiche</button>
   <button data-v="regole" aria-selected="false">
     <svg viewBox="0 0 24 24"><path d="M5 3.5h14v17l-7-3.6-7 3.6z"/><path d="M9 9h6"/></svg>Regole</button>
 </nav>
@@ -196,7 +274,7 @@ const FIG       = {"calf":"<svg class=\"fig\" viewBox=\"0 -14 320 186\" role=\"i
 
 const COL = {corsa:"var(--corsa)", forza:"var(--forza)", riposo:"var(--riposo)"};
 const ETICHETTA = {corsa:"Corsa", forza:"Forza", riposo:"Riposo"};
-const ZCOL = ["#94a3b8","#059669","#eab308","#f97316","#ef4444"];
+const ZCOL = ["var(--z1)","var(--z2)","var(--z3)","var(--z4)","var(--z5)"];
 
 /* ---- come si fa, per tipo di seduta ---- */
 const COME = {
@@ -372,6 +450,328 @@ function vistaRegole(){
         + '<span class="zb">'+z.bpm+'</span></div>').join("");
 }
 
+/* ---- statistiche: i numeri arrivano da statistiche.json (strumenti/statistiche.py) ---- */
+let STAT = null, STAT_KO = false;
+fetch("statistiche.json", {cache: "no-cache"})
+  .then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)))
+  .then(j => { STAT = j; if(vista === "stat") render(); })
+  .catch(() => { STAT_KO = true; if(vista === "stat") render(); });
+
+const MESI = ["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+const GSETT = ["dom","lun","mar","mer","gio","ven","sab"];
+const nG = s => Date.UTC(+s.slice(0,4), +s.slice(5,7) - 1, +s.slice(8,10)) / 864e5;
+const daG = n => new Date(n * 864e5).toISOString().slice(0, 10);
+const lunedi = s => daG(nG(s) - (new Date(nG(s) * 864e5).getUTCDay() + 6) % 7);
+const breve = s => +s.slice(8, 10) + " " + MESI[+s.slice(5, 7) - 1];
+const gsett = s => GSETT[new Date(nG(s) * 864e5).getUTCDay()];
+const arco = (a, b) => a.slice(5, 7) === b.slice(5, 7) ? +a.slice(8) + "–" + breve(b) : breve(a) + " – " + breve(b);
+const virg = (x, d) => x.toFixed(d || 0).replace(".", ",");
+const mmss = m => { const s = Math.round(m * 60); return Math.floor(s / 60) + "′" + String(s % 60).padStart(2, "0") + "″"; };
+const oreMin = m => { const t = Math.round(m); return t < 60 ? t + "′" : Math.floor(t / 60) + " h " + String(t % 60).padStart(2, "0") + "′"; };
+const passoKm = c => c.km ? mmss(c.min / c.km) + "/km" : "—";
+const minDurata = d => { const m = String(d || "").match(/\d+/); return m ? +m[0] : 0; };
+const minZ = v => v <= 0 ? "0′" : v < .5 ? "<1′" : Math.round(v) + "′";
+const misurati = c => c.zone.reduce((a, b) => a + b, 0);
+const r1 = v => Math.round(v * 10) / 10;
+const ZNOME = ["Z1 · sotto 150", "Z2 · 150–165", "Z3 · 166–180", "Z4 · 181–194", "Z5 · da 195"];
+
+function tacche(lo, hi, n){   // valori tondi per l'asse, al massimo n intervalli
+  const p = [1, 2, 5, 10, 15, 20, 25, 30, 50, 60, 100, 200].find(s => Math.ceil(hi / s) - Math.floor(lo / s) <= n) || 200;
+  const t = [];
+  for(let v = Math.floor(lo / p) * p; v <= Math.ceil(hi / p) * p + 1e-9; v += p) t.push(Math.round(v * 100) / 100);
+  return t;
+}
+function barraV(x, w, yb, yt, tondo){   // colonna: dritta sulla base, angoli tondi in cima
+  if(yb - yt < .5) return "";
+  const r = tondo ? Math.min(4, w / 2, yb - yt) : 0;
+  return "M" + r1(x) + "," + r1(yb) + "V" + r1(yt + r)
+    + (r ? "Q" + r1(x) + "," + r1(yt) + " " + r1(x + r) + "," + r1(yt) : "")
+    + "H" + r1(x + w - r)
+    + (r ? "Q" + r1(x + w) + "," + r1(yt) + " " + r1(x + w) + "," + r1(yt + r) : "")
+    + "V" + r1(yb) + "Z";
+}
+function barraO(x0, x1, yc, h, tondo){   // barra orizzontale: punta tonda a destra se e' l'ultima
+  if(x1 - x0 < .5) return "";
+  const r = tondo ? Math.min(4, h / 2, x1 - x0) : 0, yt = yc - h / 2, yb = yc + h / 2;
+  return "M" + r1(x0) + "," + r1(yt) + "H" + r1(x1 - r)
+    + (r ? "Q" + r1(x1) + "," + r1(yt) + " " + r1(x1) + "," + r1(yt + r) : "")
+    + "V" + r1(yb - r)
+    + (r ? "Q" + r1(x1) + "," + r1(yb) + " " + r1(x1 - r) + "," + r1(yb) : "")
+    + "H" + r1(x0) + "Z";
+}
+const svgG = (W, H, cls, nome, corpo) => '<svg class="' + cls + '" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H
+  + '" role="img" tabindex="0" aria-label="' + nome + '. Tocca per leggere i valori, oppure apri Numeri.">' + corpo + '</svg>';
+
+function settimaneDati(){
+  const C = STAT.corse, agg = STAT.aggiornato;
+  const fine = [lunedi(TUTTI.at(-1).iso), lunedi(agg), lunedi(C.at(-1).data)].sort().at(-1);
+  const S = [];
+  for(let n = nG(lunedi(C[0].data)); n <= nG(fine); n += 7){
+    const lun = daG(n), dom = daG(n + 6), qui = C.filter(c => c.data >= lun && c.data <= dom);
+    const ps = SETTIMANE.find(s => s.giorni[0].iso === lun);
+    S.push({lun, dom, n: qui.length, piano: ps ? ps.n : 0,
+      fatti: qui.reduce((a, c) => a + c.min, 0), km: qui.reduce((a, c) => a + (c.km || 0), 0),
+      prog: TUTTI.filter(g => g.gruppo === "corsa" && g.iso > agg && g.iso >= lun && g.iso <= dom)
+                 .reduce((a, g) => a + minDurata(g.durata), 0)});
+  }
+  return S;
+}
+
+function modSettimane(W){
+  const S = settimaneDati(), n = S.length;
+  const L = 30, R = 4, T = 26, Hp = 168, B = 24, H = T + Hp + B;
+  const band = (W - L - R) / n, bw = Math.min(22, band * .64);
+  const tk = tacche(0, Math.max(30, ...S.map(s => s.fatti + s.prog)), 4), top = tk.at(-1);
+  const y = v => T + Hp - v / top * Hp, cx = i => L + band * (i + .5);
+  let g = "";
+  const i0 = S.findIndex(s => s.piano), i1 = S.map(s => s.piano > 0).lastIndexOf(true);
+  if(i0 > -1) g += '<rect class="gband" x="' + r1(L + band * i0) + '" y="' + (T - 20) + '" width="' + r1(band * (i1 - i0 + 1))
+    + '" height="' + (Hp + 20) + '" rx="6"/><text class="gt" x="' + r1(L + band * i0 + 6) + '" y="' + (T - 7) + '">Il piano</text>';
+  tk.forEach(v => g += '<line class="' + (v ? "gl" : "ga") + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + r1(y(v)) + '" y2="' + r1(y(v)) + '"/>'
+    + '<text class="gt" x="' + (L - 7) + '" y="' + r1(y(v) + 3.5) + '" text-anchor="end">' + v + '</text>');
+  S.forEach((s, i) => {
+    const x = cx(i) - bw / 2, yf = y(s.fatti);
+    g += '<g class="it" data-i="' + i + '"><rect class="hit" x="' + r1(L + band * i) + '" y="' + (T - 20) + '" width="' + r1(band) + '" height="' + (Hp + 20) + '"/>'
+      + (s.fatti ? '<path class="f-co" d="' + barraV(x, bw, y(0), yf, !s.prog) + '"/>' : '')
+      + (s.prog ? '<path class="f-pr" d="' + barraV(x, bw, s.fatti ? yf - 2 : y(0), y(s.fatti + s.prog), true) + '"/>' : '')
+      + '</g>';
+    if(i % 3 === 0) g += '<text class="gt" x="' + r1(cx(i)) + '" y="' + (H - 7) + '" text-anchor="middle">' + breve(s.lun) + '</text>';
+  });
+  const im = S.reduce((a, s, i) => s.fatti > S[a].fatti ? i : a, 0);
+  if(S[im].fatti) g += '<text class="gv" x="' + r1(cx(im)) + '" y="' + r1(y(S[im].fatti + S[im].prog) - 6) + '" text-anchor="middle">' + Math.round(S[im].fatti) + '′</text>';
+  return {
+    svg: svgG(W, H, "dim", "Minuti di corsa a settimana", g), n,
+    trova: x => Math.max(0, Math.min(n - 1, Math.floor((x - L) / band))),
+    ancora: i => ({x: cx(i), y: y(S[i].fatti + S[i].prog)}),
+    tip: i => {
+      const s = S[i], r = [{v: Math.round(s.fatti) + "′", l: "di corsa", c: "var(--corsa)"}];
+      if(s.n) r.push({v: s.n + (s.n === 1 ? " corsa" : " corse"), l: "· " + virg(s.km, 1) + " km"});
+      if(s.prog) r.push({v: s.prog + "′", l: "in programma", c: "var(--prog)"});
+      return {t: arco(s.lun, s.dom) + (s.piano ? " · settimana " + s.piano + " del piano" : ""), r};
+    }
+  };
+}
+
+function modZone(W){
+  const C = STAT.corse.slice().reverse(), n = C.length;
+  const L = 46, R = 32, T = 2, RIGA = 20, SP = 12, GAP = 22, B = 22;
+  const iDiv = C.findIndex(c => c.data < TUTTI[0].iso);
+  const yc = i => T + i * RIGA + (iDiv > 0 && i >= iDiv ? GAP : 0) + RIGA / 2;
+  const Hr = yc(n - 1) + RIGA / 2, H = Hr + B;
+  const tk = tacche(0, Math.max(...C.map(c => c.min)), 4), top = tk.at(-1);
+  const x = m => L + m / top * (W - L - R);
+  let g = "";
+  tk.forEach(v => g += '<line class="' + (v ? "gl" : "ga") + '" x1="' + r1(x(v)) + '" x2="' + r1(x(v)) + '" y1="' + T + '" y2="' + r1(Hr) + '"/>'
+    + '<text class="gt" x="' + r1(x(v)) + '" y="' + r1(H - 7) + '" text-anchor="middle">' + v + '′</text>');
+  if(iDiv > 0){
+    const yd = r1(yc(iDiv) - RIGA / 2 - 4);
+    g += '<line class="gdiv" x1="0" x2="' + W + '" y1="' + yd + '" y2="' + yd + '"/>'
+      + '<text class="gt" x="0" y="' + r1(yd - 5) + '">↑ nel piano</text>'
+      + '<text class="gt" x="' + W + '" y="' + r1(yd - 5) + '" text-anchor="end">prima ↓</text>';
+  }
+  C.forEach((c, i) => {
+    const yy = yc(i), senza = Math.max(0, c.min - misurati(c));
+    const seg = c.zone.map((v, k) => ({v, cl: "f-z" + (k + 1)})).concat([{v: senza, cl: "f-zn"}]).filter(s => s.v > .05);
+    let cum = 0, p = "";
+    seg.forEach((s, k) => {
+      let a = x(cum), b = x(cum + s.v); cum += s.v;
+      if(k) a += 1;
+      if(k < seg.length - 1) b -= 1;
+      const d = barraO(a, b, yy, SP, k === seg.length - 1);
+      if(d) p += '<path class="' + s.cl + '" d="' + d + '"/>';
+    });
+    g += '<g class="it" data-i="' + i + '"><rect class="hit" x="0" y="' + r1(yy - RIGA / 2) + '" width="' + W + '" height="' + RIGA + '"/>' + p
+      + '<text class="gt" x="' + (L - 8) + '" y="' + r1(yy + 3.5) + '" text-anchor="end">' + breve(c.data) + '</text>'
+      + '<text class="gt" x="' + r1(x(c.min) + 5) + '" y="' + r1(yy + 3.5) + '">' + Math.round(c.min) + '′</text></g>';
+  });
+  return {
+    svg: svgG(W, H, "dim", "Minuti in ciascuna zona, corsa per corsa", g), n,
+    trova: (px, py) => {
+      if(py > Hr + 4) return -1;
+      let b = 0;
+      C.forEach((c, i) => { if(Math.abs(yc(i) - py) < Math.abs(yc(b) - py)) b = i; });
+      return b;
+    },
+    ancora: i => ({x: Math.min(x(C[i].min) / 2 + L / 2, W / 2), y: yc(i) - SP / 2}),
+    tip: i => {
+      const c = C[i], senza = c.min - misurati(c);
+      const r = c.zone.map((v, k) => ({v: minZ(v), l: ZNOME[k], c: ZCOL[k]}));
+      if(senza >= .5) r.push({v: minZ(senza), l: "senza frequenza", c: "var(--zn)"});
+      if(c.km) r.push({v: virg(c.km, 2) + " km", l: "· " + passoKm(c) + (c.fc ? " · FC media " + Math.round(c.fc) : "")});
+      return {t: gsett(c.data) + " " + breve(c.data) + " · " + mmss(c.min), r};
+    }
+  };
+}
+
+function modLinea(W, chiave, nome, span, righe){
+  const C = STAT.corse, P = C.filter(c => c[chiave] != null), p0 = TUTTI[0].iso;
+  const d0 = nG(C[0].data) - 3, d1 = Math.max(nG(STAT.aggiornato), nG(C.at(-1).data)) + 3;
+  const L = 34, R = 30, T = 22, Hp = 140, B = 22, H = T + Hp + B;
+  const x = s => L + (nG(s) - d0) / (d1 - d0) * (W - L - R);
+  // asse con un'ampiezza minima: due o tre battiti di differenza non devono sembrare un crollo
+  const val = P.map(c => c[chiave]), lo = Math.min(...val), hi = Math.max(...val), mid = (lo + hi) / 2;
+  const meta = Math.max((hi - lo) / 2 + 2, span / 2), tk = tacche(mid - meta, mid + meta, 5);
+  const y = q => T + Hp - (q - tk[0]) / (tk.at(-1) - tk[0]) * Hp;
+  let g = "";
+  tk.forEach(q => g += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + r1(y(q)) + '" y2="' + r1(y(q)) + '"/>'
+    + '<text class="gt" x="' + (L - 7) + '" y="' + r1(y(q) + 3.5) + '" text-anchor="end">' + q + '</text>');
+  g += '<line class="ga" x1="' + L + '" x2="' + (W - R) + '" y1="' + (T + Hp) + '" y2="' + (T + Hp) + '"/>';
+  for(let a = d0; a <= d1;){   // un'etichetta per mese, al centro del suo tratto visibile
+    const s = daG(a), m = +s.slice(5, 7), fm = nG(daG(Date.UTC(+s.slice(0, 4), m, 1) / 864e5)), b = Math.min(d1, fm - 1);
+    if(a > d0) g += '<line class="ga" x1="' + r1(x(s)) + '" x2="' + r1(x(s)) + '" y1="' + (T + Hp) + '" y2="' + (T + Hp + 4) + '"/>';
+    if(b - a >= 7) g += '<text class="gt" x="' + r1(x(daG((a + b) / 2))) + '" y="' + (H - 7) + '" text-anchor="middle">' + MESI[m - 1] + '</text>';
+    a = fm;
+  }
+  if(nG(p0) > d0 && nG(p0) < d1){
+    const xp = r1(x(p0));
+    g += '<line class="gp" x1="' + xp + '" x2="' + xp + '" y1="' + (T - 8) + '" y2="' + (T + Hp) + '"/>'
+      + '<text class="gt" x="' + r1(xp + 4) + '" y="' + (T - 10) + '">inizio del piano</text>';
+  }
+  // la linea si interrompe dove mancano dati per piu' di tre settimane
+  if(P.length > 1) g += '<path class="ln" d="' + P.map((c, k) => (k && nG(c.data) - nG(P[k - 1].data) <= 21 ? "L" : "M")
+    + r1(x(c.data)) + "," + r1(y(c[chiave]))).join("") + '"/>';
+  g += '<line class="croce" x1="0" x2="0" y1="' + T + '" y2="' + (T + Hp) + '" visibility="hidden"/>';
+  P.forEach((c, k) => g += '<g class="it" data-i="' + k + '"><circle class="pt" cx="' + r1(x(c.data)) + '" cy="' + r1(y(c[chiave])) + '" r="4"/></g>');
+  const u = P.at(-1);
+  if(u) g += '<text class="gv" x="' + r1(x(u.data) + 8) + '" y="' + r1(y(u[chiave]) + 4) + '">' + Math.round(u[chiave]) + '</text>';
+  return {
+    svg: svgG(W, H, "lin", nome, g), n: P.length,
+    trova: px => { let b = -1, d = 1e9; P.forEach((c, k) => { const q = Math.abs(x(c.data) - px); if(q < d){ d = q; b = k; } }); return b; },
+    ancora: k => ({x: x(P[k].data), y: y(P[k][chiave])}),
+    croce: (svg, k) => {
+      const l = svg.querySelector(".croce");
+      if(k < 0){ l.setAttribute("visibility", "hidden"); return; }
+      const xx = r1(x(P[k].data));
+      l.setAttribute("x1", xx); l.setAttribute("x2", xx); l.setAttribute("visibility", "visible");
+    },
+    tip: k => ({t: gsett(P[k].data) + " " + breve(P[k].data), r: righe(P[k])})
+  };
+}
+
+const FABBRICHE = {
+  settimane: modSettimane,
+  zone: modZone,
+  cuore: W => modLinea(W, "fc72", "Battiti alla stessa velocità", 20, c =>
+    [{v: Math.round(c.fc72) + " battiti", l: "a 7,2 km/h", c: "var(--corsa)"}, {v: String(c.fc72n), l: "minuti confrontabili"}]),
+  recupero: W => modLinea(W, "rec", "Recupero dopo un minuto", 10, c =>
+    [{v: Math.round(c.rec) + " battiti", l: "in meno dopo un minuto", c: "var(--corsa)"}])
+};
+
+/* disegno a misura del contenitore, poi tocco, mouse e tastiera */
+function disegnaGrafici(){
+  document.querySelectorAll("#v-stat .graf[data-g]").forEach(el => {
+    const W = Math.floor(el.clientWidth);
+    if(!W || !FABBRICHE[el.dataset.g]) return;
+    const m = FABBRICHE[el.dataset.g](W);
+    el.innerHTML = m.svg + '<div class="tip" hidden></div>';
+    el._m = m; el._i = -1;
+    const s = el.firstElementChild;
+    s.addEventListener("pointermove", e => { if(e.pointerType === "mouse") punta(el, e); });
+    s.addEventListener("pointerleave", e => { if(e.pointerType === "mouse") spegni(el); });
+    s.addEventListener("click", e => punta(el, e));
+    s.addEventListener("keydown", e => tastoG(el, e));
+    s.addEventListener("blur", () => spegni(el));
+  });
+}
+function punta(el, e){
+  const b = el.firstElementChild.getBoundingClientRect();
+  const i = el._m.trova(e.clientX - b.left, e.clientY - b.top);
+  if(i < 0) spegni(el); else accendi(el, i);
+}
+function accendi(el, i){
+  document.querySelectorAll("#v-stat .graf").forEach(o => { if(o !== el) spegni(o); });
+  const m = el._m, s = el.firstElementChild, tip = el.querySelector(".tip"), d = m.tip(i);
+  el._i = i;
+  s.classList.add("attivo");
+  s.querySelectorAll(".it").forEach(q => q.classList.toggle("sel", +q.dataset.i === i));
+  if(m.croce) m.croce(s, i);
+  tip.replaceChildren();
+  const t = document.createElement("p"); t.className = "tip-t"; t.textContent = d.t; tip.append(t);
+  d.r.forEach(r => {
+    const p = document.createElement("p");
+    if(r.c){ const k = document.createElement("i"); k.style.background = r.c; p.append(k); }
+    if(r.v){ const v = document.createElement("b"); v.textContent = r.v; p.append(v); }
+    if(r.l){ const l = document.createElement("span"); l.textContent = r.l; p.append(l); }
+    tip.append(p);
+  });
+  tip.hidden = false;
+  const a = m.ancora(i), W = el.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+  tip.style.left = Math.max(0, Math.min(W - tw, a.x - tw / 2)) + "px";
+  tip.style.top = (a.y - th - 12 >= -8 ? a.y - th - 12 : a.y + 16) + "px";
+}
+function spegni(el){
+  if(!el._m) return;
+  const s = el.firstElementChild, tip = el.querySelector(".tip");
+  el._i = -1;
+  s.classList.remove("attivo");
+  s.querySelectorAll(".it.sel").forEach(q => q.classList.remove("sel"));
+  if(el._m.croce) el._m.croce(s, -1);
+  if(tip) tip.hidden = true;
+}
+function tastoG(el, e){
+  if(e.key === "Escape"){ spegni(el); return; }
+  const su = e.key === "ArrowLeft" || e.key === "ArrowUp", giu = e.key === "ArrowRight" || e.key === "ArrowDown";
+  if(!su && !giu) return;
+  e.preventDefault();
+  const n = el._m.n, i = el._i;
+  if(n) accendi(el, i < 0 ? (giu ? 0 : n - 1) : Math.max(0, Math.min(n - 1, i + (giu ? 1 : -1))));
+}
+
+/* pezzi della pagina */
+const kpi = (v, l) => '<div><b>' + v + '</b><span>' + l + '</span></div>';
+const legenda = v => '<div class="leg">' + v.map(([n, c]) => '<span><i style="background:' + c + '"></i>' + n + '</span>').join("") + '</div>';
+const tabella = (teste, righe) => '<div class="gtw"><table class="gtab"><thead><tr>' + teste.map(t => '<th>' + t + '</th>').join("")
+  + '</tr></thead><tbody>' + righe.map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join("") + '</tr>').join("") + '</tbody></table></div>';
+function cartaG(id, tit, sotto, leg, tab){
+  return '<section class="gcard"><div class="gtesta"><h3>' + tit + '</h3>'
+    + '<button class="gbtn" data-tab aria-pressed="false">Numeri</button></div>'
+    + '<p class="gsub">' + sotto + '</p>' + leg
+    + '<div class="graf" data-g="' + id + '"></div>' + tab + '</section>';
+}
+function archivio(C){
+  return '<details class="arch"><summary>Tutte le corse <em>' + C.length + '</em></summary><ol>'
+    + C.slice().reverse().map(c => {
+        const m = misurati(c);
+        const fc = c.fc == null ? "senza frequenza"
+          : "FC media " + Math.round(c.fc) + (m < c.min * .8 ? " su " + Math.round(m) + "′ misurati" : "") + " · max " + c.fcMax;
+        return '<li><b>' + gsett(c.data) + ' ' + breve(c.data) + '</b><span>' + (c.km ? virg(c.km, 2) + ' km · ' : '') + mmss(c.min) + '</span>'
+          + '<small>' + (c.km ? passoKm(c) + ' · ' : '') + fc + (c.rec != null ? ' · recupero ' + Math.round(c.rec) : '') + '</small></li>';
+      }).join("") + '</ol></details>';
+}
+
+function vistaStatistiche(){
+  const lungoD = s => new Date(s + "T12:00:00").toLocaleDateString("it-IT", {day: "numeric", month: "long"});
+  if(!STAT || !STAT.corse || !STAT.corse.length)
+    return '<p class="kick">Le tue corse</p><h1>Statistiche</h1><div class="vuoto">'
+      + (STAT || STAT_KO ? "Le statistiche non si sono caricate. Riapri l'app quando hai campo." : "Carico le statistiche…") + '</div>';
+  const C = STAT.corse, S = settimaneDati();
+  const km = C.reduce((a, c) => a + (c.km || 0), 0), tot = C.reduce((a, c) => a + c.min, 0);
+  const lunga = C.reduce((a, c) => (c.km || 0) > (a.km || 0) ? c : a, C[0]);
+  const cuore = C.filter(c => c.fc72 != null), rec = C.filter(c => c.rec != null);
+  return '<p class="kick">Dal ' + lungoD(C[0].data) + ' · dati al ' + lungoD(STAT.aggiornato) + '</p><h1>Statistiche</h1>'
+    + '<div class="kpi">' + kpi(C.length, C.length === 1 ? "corsa" : "corse") + kpi(virg(km, 1), "chilometri")
+    + kpi(oreMin(tot), "di corsa") + kpi(virg(lunga.km || 0, 2) + " km", "la più lunga, il " + breve(lunga.data)) + '</div>'
+    + cartaG("settimane", "Minuti di corsa a settimana", "Da lunedì a domenica, dalla prima corsa alla fine del piano.",
+        legenda([["Fatti", "var(--corsa)"], ["In programma", "var(--prog)"]]),
+        tabella(["Settimana", "Corsa", "Previsti", "Corse"],
+          S.map(s => [arco(s.lun, s.dom), s.fatti ? Math.round(s.fatti) + "′" : "—", s.prog ? s.prog + "′" : "", s.n || ""])))
+    + cartaG("zone", "Le zone, corsa per corsa", "Ogni barra è una corsa: lunga quanto è durata, divisa per zona. Le più recenti in alto.",
+        legenda(ZCOL.map((c, k) => ["Z" + (k + 1), c]).concat([["senza frequenza", "var(--zn)"]])),
+        tabella(["Corsa", "Z1", "Z2", "Z3", "Z4", "Z5", "Senza"], C.slice().reverse().map(c => {
+          const s = c.min - misurati(c);
+          return [breve(c.data)].concat(c.zone.map(minZ), [s >= .5 ? minZ(s) : ""]);
+        })))
+    + (cuore.length > 1 ? cartaG("cuore", "Battiti alla stessa velocità",
+        "A 7,2 km/h, solo tratti in piano dal 6° al 25° minuto di corsa continua. Più sono bassi, meglio è. Le corse con cammino o salite spesso restano fuori.", "",
+        tabella(["Corsa", "Battiti", "Minuti"], cuore.slice().reverse().map(c => [breve(c.data), Math.round(c.fc72), c.fc72n]))) : "")
+    + (rec.length > 1 ? cartaG("recupero", "Recupero dopo un minuto",
+        "Quanto scende il battito nel primo minuto dopo lo stop, secondo l'orologio. Più scende, meglio è. Dipende anche da come chiudi: dopo una volata finale il numero viene più alto.", "",
+        tabella(["Corsa", "Battiti in meno"], rec.slice().reverse().map(c => [breve(c.data), Math.round(c.rec)]))) : "")
+    + archivio(C)
+    + '<p class="gnota">Dati dell\'Apple Watch, dall\'export di Salute: si aggiornano ogni volta che mi mandi un export nuovo. '
+    + 'Il passo non ha un grafico di proposito: in questo piano la velocità non è l\'obiettivo.</p>';
+}
+
 /* ---- foglio ---- */
 const velo = document.getElementById("velo"), foglio = document.getElementById("foglio");
 let aperto = null;
@@ -400,12 +800,14 @@ addEventListener("keydown", e => { if(e.key === "Escape" && aperto) chiudi(); })
 
 /* ---- eventi ---- */
 let vista = "oggi";
-const V = {oggi:vistaOggi, regole:vistaRegole};
+const V = {oggi:vistaOggi, stat:vistaStatistiche, regole:vistaRegole};
 function render(){
-  document.getElementById("v-oggi").innerHTML   = vista === "oggi"   ? vistaOggi()   : "";
-  document.getElementById("v-regole").innerHTML = vista === "regole" ? vistaRegole() : "";
-  document.getElementById("v-oggi").classList.toggle("hide", vista !== "oggi");
-  document.getElementById("v-regole").classList.toggle("hide", vista !== "regole");
+  for(const k in V){
+    const el = document.getElementById("v-" + k);
+    el.innerHTML = vista === k ? V[k]() : "";
+    el.classList.toggle("hide", vista !== k);
+  }
+  if(vista === "stat") disegnaGrafici();
   if(aperto){ const g = TUTTI.find(d => d.id === aperto); if(g){
     const b = foglio.querySelector(".fatto");
     if(b) b.outerHTML = bottone(g);
@@ -425,7 +827,21 @@ document.addEventListener("click", e => {
   if(s){ e.preventDefault(); segna(s.dataset.segna); return; }
   const a = e.target.closest("[data-apri]");
   if(a){ e.preventDefault(); apri(a.dataset.apri); return; }
-  if(e.target.closest("[data-chiudi]")) chiudi();
+  if(e.target.closest("[data-chiudi]")){ chiudi(); return; }
+  const tb = e.target.closest("[data-tab]");
+  if(tb){
+    const on = tb.closest(".gcard").classList.toggle("tab");
+    tb.textContent = on ? "Grafico" : "Numeri";
+    tb.setAttribute("aria-pressed", String(on));
+    if(!on) disegnaGrafici();
+    return;
+  }
+  if(!e.target.closest(".graf")) document.querySelectorAll("#v-stat .graf").forEach(spegni);
+});
+let largo = innerWidth, attesa;
+addEventListener("resize", () => {
+  clearTimeout(attesa);
+  attesa = setTimeout(() => { if(innerWidth !== largo){ largo = innerWidth; if(vista === "stat") disegnaGrafici(); } }, 150);
 });
 
 mostra("oggi");

@@ -3,6 +3,8 @@
 Il piano di corsa delle otto settimane, giorno per giorno, da consultare dal telefono.
 
 - **Oggi** — cosa fare oggi, e il resto della settimana.
+- **Statistiche** — le corse dalla ripresa: minuti a settimana, zone,
+  battiti alla stessa velocità, recupero e l'elenco di tutte le uscite.
 - **Regole** — le sei regole e le zone di frequenza cardiaca.
 
 Ogni allenamento si apre toccandolo: si alza una scheda con la spiegazione
@@ -56,3 +58,19 @@ Al mattino arriva una notifica tipo:
 
 Nei giorni fuori dalle otto settimane il passo 3 non trova niente e la
 notifica resta vuota: e' il comportamento atteso.
+
+## statistiche.json
+
+I numeri della pagina Statistiche. Li produce `strumenti/statistiche.py`
+dall'export di Salute (Salute → foto del profilo → Esporta tutti i dati
+sanitari), letto direttamente dallo zip:
+
+```sh
+python3 -I strumenti/statistiche.py "dati esportati.zip" statistiche.json
+```
+
+Per ogni corsa ci sono solo data, distanza, tempo in movimento, frequenza
+media e massima, minuti per zona, battiti a 7,2 km/h in piano, recupero
+dopo un minuto e cadenza: niente orari, posizioni o altri dati sanitari.
+I grafici sono SVG disegnati nella pagina; ognuno ha anche la sua tabella
+(pulsante **Numeri**).

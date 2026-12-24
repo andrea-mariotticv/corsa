@@ -1,6 +1,6 @@
 /* Rete per prima, cache come rete di sicurezza: l'app si apre anche senza campo. */
-const V = "corsa-v7";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./notifica.json",
+const V = "corsa-v8";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./notifica.json", "./statistiche.json",
                "./icona-32.png", "./icona-180.png", "./icona-192.png", "./icona-512.png"];
 
 self.addEventListener("install", e => {
