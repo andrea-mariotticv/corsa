@@ -844,9 +844,34 @@ addEventListener("resize", () => {
   attesa = setTimeout(() => { if(innerWidth !== largo){ largo = innerWidth; if(vista === "stat") disegnaGrafici(); } }, 150);
 });
 
-mostra("oggi");
+// dopo una ricarica automatica si torna sulla pagina dov'eri
+const torna = sessionStorage.getItem("corsa.vista");
+sessionStorage.removeItem("corsa.vista");
+mostra(V[torna] ? torna : "oggi");
+
+/* ---- aggiornamenti ----
+   Ogni volta che apri o riapri l'app controlla due cose: se e' cambiato il giorno, e se online
+   c'e' una versione piu' nuova di questa pagina. In tutti e due i casi si ricarica da sola.
+   VERSIONE va alzata a ogni pubblicazione: e' lei che fa scattare l'aggiornamento sui telefoni. */
+const VERSIONE = "corsa-v9";
 if("serviceWorker" in navigator)
-  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=" + VERSIONE).catch(()=>{}));
+function ricarica(){ sessionStorage.setItem("corsa.vista", vista); location.reload(); }
+async function controlla(){
+  if(iso(new Date()) !== OGGI) return ricarica();
+  // "no-cache": la pagina arriva dal server, e cosi' la ricarica trova gia' pronta quella nuova
+  const t = await fetch(location.href.split("#")[0], {cache: "no-cache"})
+    .then(r => r.ok ? r.text() : "").catch(() => "");
+  const v = (t.match(/const VERSIONE = "(corsa-[^"]+)"/) || [])[1];
+  if(!v || v === VERSIONE) return;
+  // al massimo un tentativo al minuto per versione: niente giri a vuoto se il server tarda
+  const g = JSON.parse(sessionStorage.getItem("corsa.ricarica") || "{}");
+  if(g.v === v && Date.now() - g.t < 60000) return;
+  sessionStorage.setItem("corsa.ricarica", JSON.stringify({v, t: Date.now()}));
+  ricarica();
+}
+controlla();
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") controlla(); });
 </script>
 </body>
 </html>

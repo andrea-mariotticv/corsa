@@ -19,6 +19,8 @@ video sono semplici link: nessun contenuto esterno viene caricato.
 
 Pagina statica, nessuna dipendenza, nessun dato raccolto.
 Funziona offline una volta aperta la prima volta.
+Quando la riapri controlla se online c'è una versione più nuova, o se nel frattempo
+è cambiato il giorno: in quel caso si ricarica da sola, restando sulla pagina dov'eri.
 
 ## Sul telefono
 
@@ -74,3 +76,9 @@ media e massima, minuti per zona, battiti a 7,2 km/h in piano, recupero
 dopo un minuto e cadenza: niente orari, posizioni o altri dati sanitari.
 I grafici sono SVG disegnati nella pagina; ognuno ha anche la sua tabella
 (pulsante **Numeri**).
+
+## Pubblicare una modifica
+
+A ogni pubblicazione si alza `VERSIONE` in fondo a `index.html` (`corsa-v9` →
+`corsa-v10`). È il numero che l'app confronta quando la riapri per capire che deve
+ricaricarsi, e dà il nome alla cache del service worker (`sw.js?v=...`).
